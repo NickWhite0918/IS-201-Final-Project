@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NickWhiteGPT - Your AI Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;600&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+    opacity: 0.95;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(56, 139, 253, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 139, 253, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: drift 40s linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(50px, 50px); }
+  }
+
+  .container {
+    width: 90%;
+    max-width: 700px;
+    background: rgba(13, 17, 23, 0.85);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+  }
+
+  header {
+    background: #161b22;
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #30363d;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.2rem;
+    color: #58a6ff;
+    font-weight: 500;
+  }
+
+  .subtitle {
+    margin-top: 0.5rem;
+    color: #8b949e;
+    font-size: 1.1rem;
+  }
+
+  .chat-area {
+    padding: 2rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  #response {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    min-height: 100px;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  #response.show {
+    opacity: 1;
+  }
+
+  input {
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    color: #c9d1d9;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  input::placeholder {
+    color: #6e7681;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+  }
+
+  button {
+    margin-top: 1rem;
+    padding: 14px 32px;
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  button:hover {
+    background: #2ea043;
+    transform: translateY(-2px);
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #161b22;
+    font-size: 0.9rem;
+    color: #8b949e;
+  }
+
+  a {
+    color: #58a6ff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<div class="container">
+  <header>
+    <h1>NickWhiteGPT</h1>
+    <div class="subtitle">An AI assistant trained on expertise, wit, and curiosity</div>
+  </header>
+
+  <div class="chat-area">
+    <div id="response">Ask me anything. I’m ready.</div>
+
+    <input type="text" id="question" placeholder="Type your question here..." autocomplete="off">
+    <button onclick="askNick()">Send Message</button>
+  </div>
+
+  <footer>
+    AI-collaborated web app • <a href="../index.html">← Back to Scratch Page</a>
+  </footer>
+</div>
+
+<script>
+  // Response banks keyed by first word (case-insensitive)
+  const responses = {
+    what: [
+      "That's a great question. In short: it's the essence of curiosity driving human progress.",
+      "Simply put, it's the intersection of code, data, and a little bit of magic.",
+      "It's whatever you're willing to build next — the limit is imagination and execution.",
+      "In technical terms: a system designed to solve problems efficiently and elegantly."
+    ],
+    how: [
+      "Step by step: plan, prototype, test, iterate — and never skip the debugging phase.",
+      "Start with the fundamentals, practice daily, and build real projects. Consistency beats intensity.",
+      "By breaking it down into small, manageable pieces and tackling one at a time.",
+      "With clear goals, good tools, and relentless focus on improvement."
+    ],
+    why: [
+      "Because building things that work — and work well — is one of the most satisfying human experiences.",
+      "Because the world needs more people who can turn ideas into reality.",
+      "Because unsolved problems are opportunities in disguise.",
+      "Simple: impact compounds over time, and creation is the fastest way to grow."
+    ],
+    tell: [
+      "Here's the truth: mastery comes from deliberate practice, not talent alone.",
+      "Fun fact: most 'overnight successes' are 10 years in the making.",
+      "Let me tell you — shipping imperfect work beats perfecting nothing every single time.",
+      "Story time: every expert was once a beginner who refused to quit."
+    ],
+    give: [
+      "Here’s my best advice: focus on solving hard problems that matter to you.",
+      "Take this: learn in public — it accelerates growth like nothing else.",
+      "I’ll give you one rule: build things you’d use yourself.",
+      "Here’s a gift: clarity comes from action, not endless planning."
+    ],
+    who: [
+      "The best people are those who build, share, and help others along the way.",
+      "Someone who ships code, learns fast, and stays curious.",
+      "You — if you keep asking questions like this.",
+      "The ones who combine deep skill with relentless execution."
+    ],
+    when: [
+      "Right now. The best time to start was yesterday; the second best is today.",
+      "As soon as you're ready to commit — momentum builds from small actions.",
+      "When you're done waiting for perfect conditions. They rarely come.",
+      "The moment you decide that growth matters more than comfort."
+    ],
+    where: [
+      "Everywhere there's a problem worth solving and internet access.",
+      "Start right here — with this project, this question, this line of code.",
+      "In communities of builders: forums, GitHub, Discord, local meetups.",
+      "The best opportunities are often where passion meets unmet need."
+    ],
+    can: [
+      "Yes — absolutely. With focus and time, you can achieve far more than you think.",
+      "100%. The only real limit is how long you're willing to keep going.",
+      "Of course. Capability is built through consistent effort.",
+      "Definitely — if you're willing to put in the work and learn from failures."
+    ],
+    should: [
+      "You should build something small this week and share it. Momentum starts there.",
+      "Prioritize depth over breadth early on — become great at one thing first.",
+      "Focus on fundamentals and real-world application over tutorials alone.",
+      "Invest in systems: version control, testing, documentation — they pay off forever."
+    ],
+    default: [
+      "Interesting question. Let me think... the key is to stay curious and keep building.",
+      "That's the kind of thinking that leads to breakthroughs.",
+      "Not a simple answer — but that's why it's worth exploring.",
+      "I like where your head's at. Keep pushing that line of thought.",
+      "Solid question. The answer usually lies in consistent, deliberate action."
+    ]
+  };
+
+  function askNick() {
+    const input = document.getElementById("question");
+    const responseEl = document.getElementById("response");
+    const question = input.value.trim();
+
+    if (!question) {
+      responseEl.textContent = "You gotta ask me something!";
+      responseEl.classList.add("show");
+      return;
+    }
+
+    // Fade out current response
+    responseEl.classList.remove("show");
+
+    setTimeout(() => {
+      const firstWord = question.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
+      const bank = responses[firstWord] || responses.default;
+      const answer = bank[Math.floor(Math.random() * bank.length)];
+
+      responseEl.textContent = answer;
+      responseEl.classList.add("show");
+
+      // Clear input after sending
+      input.value = "";
+    }, 400);
+  }
+
+  // Allow Enter key
+  document.getElementById("question").addEventListener("keypress", e => {
+    if (e.key === "Enter") askNick();
+  });
+</script>
+
+</body>
+</html>

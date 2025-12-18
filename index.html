@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Passion: Orange Juice</title>
+
+  <!-- Link to your custom stylesheet (in the same folder) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <h1>Orange Juice: The Elixir of Life</h1>
+    <p>My endless passion for the perfect glass of OJ</p>
+  </header>
+
+  <div class="container">
+
+    <nav class="nav-links">
+      <a href="#why">Why I Love It</a>
+      <a href="#favorites">My Favorites</a>
+      <a href="#video">Juicing Demo</a>
+      <a href="#data">Citrus Data</a>
+      <a href="Web App/index.html">NickWhiteGPT (AI Assistant)</a>
+      <a href="Resume/index.html">My Résumé</a>
+    </nav>
+
+    <!-- Nested lists -->
+    <div class="section" id="why">
+      <h2>Why Orange Juice Is the Best</h2>
+      <p>Main reasons and what goes into my ideal glass:</p>
+      <ol>
+        <li>Perfect balance of sweet and tangy</li>
+        <li>Packed with vitamin C and natural energy</li>
+        <li>Endlessly versatile – breakfast, snack, or mixer</li>
+        <li>My perfect OJ requires:
+          <ul>
+            <li>Fresh Valencia or Blood oranges (in season)</li>
+            <li>Hand-squeezed only – no store-bought pulp-free nonsense</li>
+            <li>Served ice-cold in a chilled glass</li>
+            <li>A pinch of sea salt (trust me)</li>
+            <li>Optional: splash of sparkling water for fizz</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Image -->
+    <div class="section" id="favorites">
+      <h2>My All-Time Favorite</h2>
+      <p>Freshly squeezed blood orange juice at sunrise – pure magic</p>
+      <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Glass of fresh blood orange juice">
+      <p><small>Photo: Fresh blood orange juice (Unsplash – Evan Wise)</small></p>
+    </div>
+
+    <!-- Embedded YouTube video -->
+    <div class="section" id="video">
+      <h2>How to Hand-Squeeze the Perfect OJ</h2>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/5L470k4QL4U"
+                title="How to Squeeze Oranges Like a Pro"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Live Tableau visualization -->
+    <div class="section" id="data">
+      <h2>Global Orange Production (Interactive)</h2>
+      <p>Explore which countries produce the most oranges – data from FAO (public Tableau viz)</p>
+      <div class="tableau-wrapper">
+        <div class='tableauPlaceholder' id='viz1734378912345' style='position: relative'>
+          <noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Or&#47;OrangeProductionWorldwide&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript>
+          <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='OrangeProductionWorldwide&#47;Dashboard1' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Or&#47;OrangeProductionWorldwide&#47;Dashboard1&#47;1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+          </object>
+        </div>
+        <script type='module'>
+          var divElement = document.getElementById('viz1734378912345');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+      <p><small>Source: FAO – Orange production worldwide (Tableau Public)</small></p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 Nick White – AI-coded from scratch with a tall glass of OJ</p>
+    <p><a href="#">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
